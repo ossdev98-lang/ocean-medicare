@@ -94,6 +94,14 @@ export default function Contact() {
     <div className="min-h-screen bg-bg">
       <WhatsAppButton />
 
+      <section className="page-header">
+        <div className="container-max">
+          <p className="eyebrow">A &amp; H MEDICARE · INDORE</p>
+          <h1>Contact Us</h1>
+          <p>Talk to our team about Ocean Care products, quotations or business enquiries.</p>
+        </div>
+      </section>
+
       <section className="py-20 bg-white">
         <div className="container-max px-4 sm:px-6 lg:px-8">
           <div className="grid gap-16 lg:grid-cols-2">
@@ -101,7 +109,7 @@ export default function Contact() {
               <SectionReveal>
                 <div className="space-y-8">
                   <div>
-                    <h1 className="text-3xl font-bold text-navy-deep mb-4">Contact Us</h1>
+                    <h2 className="text-2xl font-bold text-navy-deep mb-4">Contact information</h2>
                     <p className="text-text-secondary leading-relaxed">
                       Have questions about Ocean Care products? Reach out to our team for product enquiries, 
                       quotations, or business partnership opportunities.

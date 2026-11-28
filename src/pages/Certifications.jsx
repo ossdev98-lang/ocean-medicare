@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
-  FileText, Award, CheckCircle, X, Maximize, Download,
-  ExternalLink, Calendar, AlertTriangle, ZoomIn, ZoomOut,
+  FileText, Award, CheckCircle, X, Maximize,
+  ExternalLink, Calendar, AlertTriangle,
 } from 'lucide-react';
 import { certificates } from '../data/certificates';
 import GlassCard from '../components/common/GlassCard';
@@ -11,11 +11,9 @@ import WhatsAppButton from '../components/common/WhatsAppButton';
 
 export default function Certifications() {
   const [selectedCert, setSelectedCert] = useState(null);
-  const [zoom, setZoom] = useState(100);
   const reduceMotion = useReducedMotion();
 
   const openLightbox = (cert) => {
-    setZoom(100);
     setSelectedCert(cert);
   };
   const closeLightbox = () => setSelectedCert(null);
@@ -40,19 +38,17 @@ export default function Certifications() {
     <div className="min-h-screen bg-bg">
       <WhatsAppButton />
 
+      <section className="page-header">
+        <div className="container-max">
+          <p className="eyebrow">QUALITY &amp; COMPLIANCE</p>
+          <h1>Quality &amp; Certifications</h1>
+          <p>Review the original certificates, issuing organizations and scopes supplied for A &amp; H MEDICARE.</p>
+        </div>
+      </section>
+
       <section className="py-20 bg-white">
         <div className="container-max px-4 sm:px-6 lg:px-8">
           <SectionReveal>
-            <div className="text-center mb-16">
-              <h1 className="text-3xl md:text-4xl font-bold text-navy-deep mb-4">Quality &amp; Certifications</h1>
-              <p className="text-text-secondary max-w-2xl mx-auto">
-                Review the original certificate documents, issuing bodies and scopes supplied for A &amp; H MEDICARE.
-              </p>
-              <p className="mt-3 text-sm text-amber-700">
-                Current surveillance status is pending client verification. Due dates are not confirmation that audits were completed.
-              </p>
-            </div>
-
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {certificates.map((cert) => (
                 <CertificateCard
@@ -133,64 +129,12 @@ export default function Certifications() {
               </div>
 
               <div className="min-h-0 flex-1 overflow-auto p-3 sm:p-6">
-                <div className="sticky top-0 z-10 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur">
-                  <div className="flex items-center gap-2" role="group" aria-label="Certificate preview zoom controls">
-                    <button
-                      type="button"
-                      onClick={() => setZoom((current) => Math.max(50, current - 25))}
-                      disabled={zoom <= 50}
-                      aria-label="Zoom out"
-                      className="rounded-lg border border-slate-200 p-2 text-navy-primary transition hover:bg-soft-blue disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      <ZoomOut size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setZoom(100)}
-                      aria-label="Reset preview zoom"
-                      className="min-w-14 rounded-lg px-2 py-2 text-sm font-semibold text-navy-deep hover:bg-soft-blue"
-                    >
-                      {zoom}%
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setZoom((current) => Math.min(200, current + 25))}
-                      disabled={zoom >= 200}
-                      aria-label="Zoom in"
-                      className="rounded-lg border border-slate-200 p-2 text-navy-primary transition hover:bg-soft-blue disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      <ZoomIn size={18} />
-                    </button>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={selectedCert.image}
-                      download
-                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-navy-primary transition hover:bg-soft-blue sm:text-sm"
-                    >
-                      <Download size={16} /> Download PDF
-                    </a>
-                    <a
-                      href={selectedCert.image}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-navy-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-navy-deep sm:text-sm"
-                    >
-                      <ExternalLink size={16} /> Open full document
-                    </a>
-                  </div>
-                </div>
-
-                <figure className="mb-6 overflow-visible rounded-xl border border-slate-200 bg-slate-100 p-2 sm:p-4">
+                <figure className="flex min-h-[62dvh] items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-2 sm:p-4">
                   <img
                     src={selectedCert.previewImage}
                     alt={`Original ${selectedCert.title} certificate preview`}
-                    className="mx-auto h-auto max-w-none shadow-md"
-                    style={{ width: `${zoom}%` }}
+                    className="max-h-[62dvh] w-auto max-w-full object-contain shadow-md"
                   />
-                  <figcaption className="mt-3 text-center text-xs text-text-secondary">
-                    Preview of the supplied certificate. Use the controls above to zoom.
-                  </figcaption>
                 </figure>
 
                 <div className="grid gap-6 lg:grid-cols-2">
