@@ -2,7 +2,8 @@ import { useParams, Link } from 'react-router-dom';
 import {
   Mail, FileText, Clock, Info, AlertTriangle, Shield,
 } from 'lucide-react';
-import WhatsAppIcon from '../components/common/WhatsAppIcon';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { getProductById, products } from '../data/products';
 import { categories } from '../data/categories';
 import { companyInfo } from '../data/certificates';
@@ -100,9 +101,9 @@ export default function ProductDetails() {
                       href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-cyan-primary px-4 py-3 font-semibold !text-white transition hover:bg-[#0ea5e2] hover:shadow-cyan-glow"
+                      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-semibold !text-white transition hover:bg-[#1DA851] hover:shadow-cyan-glow"
                     >
-                      <WhatsAppIcon size={20} strokeWidth={2} />
+                      <FontAwesomeIcon icon={faWhatsapp} className="text-xl" />
                       WhatsApp Enquiry
                     </a>
                     <Link
