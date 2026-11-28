@@ -102,21 +102,21 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-14 lg:py-16 bg-white">
         <div className="container-max px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-16 lg:grid-cols-2">
+          <div className="grid gap-10 lg:gap-12 lg:grid-cols-2">
             <div className="lg:col-span-1">
               <SectionReveal>
-                <div className="space-y-8">
+                <div className="space-y-6">
                   <div>
-                    <h2 className="text-2xl font-bold text-navy-deep mb-4">Contact information</h2>
-                    <p className="text-text-secondary leading-relaxed">
+                    <h2 className="text-xl font-bold text-navy-deep mb-3">Contact information</h2>
+                    <p className="text-sm text-text-secondary leading-relaxed">
                       Have questions about Ocean Care products? Reach out to our team for product enquiries, 
                       quotations, or business partnership opportunities.
                     </p>
                   </div>
 
-                  <div className="space-y-6">
+                  <div className="space-y-4">
                     <ContactInfoCard
                       icon={<MapPin size={20} strokeWidth={2} />}
                       title="Company Address"
@@ -146,16 +146,16 @@ export default function Contact() {
               </SectionReveal>
 
               <SectionReveal delay={0.1}>
-                <GlassCard padding="p-8">
-                  <h3 className="text-lg font-bold text-navy-deep mb-4">Send WhatsApp Message</h3>
-                  <p className="text-text-secondary text-sm mb-6">
+                <GlassCard padding="p-6">
+                  <h3 className="text-base font-bold text-navy-deep mb-3">Send WhatsApp Message</h3>
+                  <p className="text-text-secondary text-sm mb-4">
                     Quickly enquire about any product via WhatsApp.
                   </p>
                   <a
                     href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello A & H MEDICARE, I am interested in your Ocean Care products. Please share product details and quotation.')}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-4 bg-cyan-primary text-navy-deep text-center rounded-xl font-semibold smooth-transition hover:bg-[#0ea5e2] hover:shadow-cyan-glow flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-cyan-primary text-navy-deep text-sm text-center rounded-xl font-semibold smooth-transition hover:bg-[#0ea5e2] hover:shadow-cyan-glow flex items-center justify-center gap-2"
                   >
                     <WhatsAppIcon size={20} strokeWidth={2} />
                     Message on WhatsApp
@@ -167,10 +167,10 @@ export default function Contact() {
             <div className="lg:col-span-1">
               <SectionReveal delay={0.1}>
                 <GlassCard padding="p-0">
-                  <div className="p-8 lg:p-12">
-                    <h2 className="text-2xl font-bold text-navy-deep mb-8">Send us a message</h2>
-                    <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                      <div className="grid md:grid-cols-2 gap-5">
+                  <div className="p-6 sm:p-7 lg:p-8">
+                    <h2 className="text-xl font-bold text-navy-deep mb-6">Send us a message</h2>
+                    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                      <div className="grid md:grid-cols-2 gap-4">
                         <FormField
                           label="Full Name"
                           name="fullName"
@@ -190,7 +190,7 @@ export default function Contact() {
                           placeholder="ABC Healthcare (optional)"
                         />
                       </div>
-                      <div className="grid md:grid-cols-2 gap-5">
+                      <div className="grid md:grid-cols-2 gap-4">
                         <FormField
                           label="Email"
                           name="email"
@@ -226,19 +226,6 @@ export default function Contact() {
                           <option key={product.id} value={product.name} />
                         ))}
                       </datalist>
-                      <a
-                        href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                          `Hello A & H MEDICARE, I am interested in ${formData.interestedProduct.trim() || 'Ocean Care products'}. Please share product details and a quotation.`,
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1 text-sm font-semibold text-cyan-primary transition hover:text-navy-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-primary"
-                      >
-                        <WhatsAppIcon size={18} />
-                        {formData.interestedProduct.trim()
-                          ? `Ask about ${formData.interestedProduct.trim()} on WhatsApp`
-                          : 'Ask about a product on WhatsApp'}
-                      </a>
                       <FormField
                         label="Message"
                         name="message"
@@ -248,12 +235,12 @@ export default function Contact() {
                         onChange={handleChange}
                         error={errors.message}
                         placeholder="Tell us about your requirements..."
-                        rows={4}
+                        rows={3}
                       />
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full py-4 bg-navy-primary text-white font-semibold rounded-xl smooth-transition hover:bg-navy-deep hover:shadow-cyan-glow disabled:opacity-60 flex items-center justify-center gap-2"
+                        className="w-full py-3 bg-navy-primary text-sm text-white font-semibold rounded-xl smooth-transition hover:bg-navy-deep hover:shadow-cyan-glow disabled:opacity-60 flex items-center justify-center gap-2"
                       >
                         {isSubmitting ? (
                           <>
@@ -372,8 +359,8 @@ export default function Contact() {
 
 function ContactInfoCard({ icon, title, value, href, external }) {
   return (
-    <div className="flex items-start gap-4 p-4 rounded-xl bg-white/50 border border-white/60 hover:border-cyan-primary/50 smooth-transition">
-      <div className="w-10 h-10 rounded-lg bg-cyan-primary/10 flex items-center justify-center text-cyan-primary shrink-0">
+    <div className="flex items-start gap-3 p-3 rounded-xl bg-white/50 border border-white/60 hover:border-cyan-primary/50 smooth-transition">
+      <div className="w-9 h-9 rounded-lg bg-cyan-primary/10 flex items-center justify-center text-cyan-primary shrink-0">
         {icon}
       </div>
       <div>
@@ -383,12 +370,12 @@ function ContactInfoCard({ icon, title, value, href, external }) {
             href={href}
             target={external ? '_blank' : undefined}
             rel={external ? 'noopener noreferrer' : undefined}
-            className="text-navy-primary font-semibold hover:text-cyan-primary smooth-transition"
+            className="text-sm text-navy-primary font-semibold hover:text-cyan-primary smooth-transition"
           >
             {value}
           </a>
         ) : (
-          <p className="text-navy-primary font-semibold">{value}</p>
+          <p className="text-sm text-navy-primary font-semibold">{value}</p>
         )}
       </div>
     </div>
@@ -397,8 +384,8 @@ function ContactInfoCard({ icon, title, value, href, external }) {
 
 function FormField({ label, name, type, value, onChange, error, placeholder, rows, required = false, list }) {
   return (
-    <div className="space-y-2">
-      <label htmlFor={name} className="block text-sm font-medium text-navy-deep">
+    <div className="space-y-1.5">
+      <label htmlFor={name} className="block text-xs sm:text-sm font-medium text-navy-deep">
         {label}
         {required && <span className="ml-1 text-red-600" aria-hidden="true">*</span>}
         {required && <span className="sr-only"> required</span>}
@@ -415,7 +402,7 @@ function FormField({ label, name, type, value, onChange, error, placeholder, row
           aria-required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${name}-error` : undefined}
-          className={`w-full px-4 py-3 rounded-xl border ${error ? 'border-red-500' : 'border-navy-primary/20'} bg-white focus:ring-2 focus:ring-cyan-primary focus:border-transparent outline-none text-navy-deep`}
+          className={`w-full px-3 py-2.5 rounded-xl border ${error ? 'border-red-500' : 'border-navy-primary/20'} bg-white focus:ring-2 focus:ring-cyan-primary focus:border-transparent outline-none text-sm text-navy-deep`}
         />
       ) : (
         <input
@@ -430,7 +417,7 @@ function FormField({ label, name, type, value, onChange, error, placeholder, row
           aria-required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${name}-error` : undefined}
-          className={`w-full px-4 py-3 rounded-xl border ${error ? 'border-red-500' : 'border-navy-primary/20'} bg-white focus:ring-2 focus:ring-cyan-primary focus:border-transparent outline-none text-navy-deep`}
+          className={`w-full px-3 py-2.5 rounded-xl border ${error ? 'border-red-500' : 'border-navy-primary/20'} bg-white focus:ring-2 focus:ring-cyan-primary focus:border-transparent outline-none text-sm text-navy-deep`}
         />
       )}
       {error && <p id={`${name}-error`} className="text-xs text-red-600" role="alert">{error}</p>}
