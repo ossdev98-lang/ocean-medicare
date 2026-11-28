@@ -3,7 +3,8 @@ import {
   Mail, Phone, MapPin, Send, AlertCircle, CheckCircle,
   Building2,
 } from 'lucide-react';
-import WhatsAppIcon from '../components/common/WhatsAppIcon';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import emailjs from 'emailjs-com';
 import { companyInfo } from '../data/certificates';
 import { products } from '../data/products';
@@ -135,7 +136,7 @@ export default function Contact() {
                       href={`mailto:${companyInfo.email}`}
                     />
                     <ContactInfoCard
-                      icon={<WhatsAppIcon size={20} strokeWidth={2} />}
+                      icon={<FontAwesomeIcon icon={faWhatsapp} className="text-[#25D366]" />}
                       title="WhatsApp Enquiry"
                       value={companyInfo.whatsappNumber}
                       href={`https://wa.me/${whatsappNumber}`}
@@ -155,9 +156,9 @@ export default function Contact() {
                     href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello A & H MEDICARE, I am interested in your Ocean Care products. Please share product details and quotation.')}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 bg-cyan-primary text-navy-deep text-sm text-center rounded-xl font-semibold smooth-transition hover:bg-[#0ea5e2] hover:shadow-cyan-glow flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-[#25D366] !text-white text-sm text-center rounded-xl font-semibold smooth-transition hover:bg-[#1DA851] hover:shadow-cyan-glow flex items-center justify-center gap-2"
                   >
-                    <WhatsAppIcon size={20} strokeWidth={2} />
+                    <FontAwesomeIcon icon={faWhatsapp} />
                     Message on WhatsApp
                   </a>
                 </GlassCard>
