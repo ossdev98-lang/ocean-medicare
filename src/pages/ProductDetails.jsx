@@ -100,7 +100,7 @@ export default function ProductDetails() {
                       href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-cyan-primary px-4 py-3 font-semibold text-navy-deep transition hover:bg-[#0ea5e2] hover:shadow-cyan-glow"
+                      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-cyan-primary px-4 py-3 font-semibold !text-white transition hover:bg-[#0ea5e2] hover:shadow-cyan-glow"
                     >
                       <WhatsAppIcon size={20} strokeWidth={2} />
                       WhatsApp Enquiry

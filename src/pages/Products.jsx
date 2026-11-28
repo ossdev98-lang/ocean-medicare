@@ -187,38 +187,40 @@ function ProductCard({ product }) {
 
   return (
     <GlassCard className="group flex h-full flex-col overflow-hidden" padding="p-0">
-      <div className="relative aspect-[5/4] bg-[#f7fbfd] p-2 sm:aspect-[4/3] sm:p-3">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="h-full w-full object-contain"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="absolute left-2 top-2 max-w-[85%] truncate rounded-lg border border-cyan-primary/20 bg-white/95 px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-cyan-primary sm:left-3 sm:top-3 sm:px-3 sm:text-[10px]">
-          {categoryLabel}
+      <Link to={`/products/${product.id}`} className="flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-primary">
+        <div className="relative aspect-[5/4] bg-[#f7fbfd] p-2 sm:aspect-[4/3] sm:p-3">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="h-full w-full object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="absolute left-2 top-2 max-w-[85%] truncate rounded-lg border border-cyan-primary/20 bg-white/95 px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-cyan-primary sm:left-3 sm:top-3 sm:px-3 sm:text-[10px]">
+            {categoryLabel}
+          </div>
         </div>
-      </div>
-      <div className="flex flex-1 flex-col p-3 sm:p-5">
-        <h3 className="mb-1 text-sm font-bold leading-snug text-navy-deep sm:text-lg">{product.name}</h3>
-        <p className="mb-3 line-clamp-2 text-xs text-text-secondary sm:mb-4 sm:text-sm">{product.shortDescription}</p>
-        <div className="mt-auto flex flex-col gap-2 sm:flex-row sm:gap-3">
-          <Link
-            to={`/products/${product.id}`}
-            className="flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg bg-navy-primary py-2 text-xs font-semibold text-white transition hover:bg-navy-deep hover:shadow-cyan-glow sm:min-h-11 sm:rounded-xl sm:py-3 sm:text-sm"
-          >
-            View Details <ArrowRight size={14} strokeWidth={2} />
-          </Link>
-          <a
-            href={`https://wa.me/${whatsappNumber}?text=${message}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-navy-primary/20 bg-white py-2 text-xs font-semibold text-navy-primary transition hover:bg-navy-primary hover:text-white sm:min-h-11 sm:rounded-xl sm:py-3 sm:text-sm"
-          >
-            <WhatsAppIcon size={14} strokeWidth={2} />
-            Enquire
-          </a>
+        <div className="flex flex-1 flex-col p-3 pb-2 sm:p-5 sm:pb-3">
+          <h3 className="mb-1 text-sm font-bold leading-snug text-navy-deep sm:text-lg">{product.name}</h3>
+          <p className="line-clamp-2 text-xs text-text-secondary sm:text-sm">{product.shortDescription}</p>
         </div>
+      </Link>
+      <div className="mt-auto flex flex-col gap-2 px-3 pb-3 sm:flex-row sm:gap-3 sm:px-5 sm:pb-5">
+        <Link
+          to={`/products/${product.id}`}
+          className="flex min-h-9 flex-1 items-center justify-center gap-1 rounded-lg bg-navy-primary px-2 py-1.5 text-[11px] font-semibold text-white transition hover:bg-navy-deep hover:shadow-cyan-glow sm:min-h-10 sm:rounded-xl sm:px-2.5 sm:py-2 sm:text-xs"
+        >
+          View Details <ArrowRight size={13} strokeWidth={2} />
+        </Link>
+        <a
+          href={`https://wa.me/${whatsappNumber}?text=${message}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-9 flex-1 items-center justify-center gap-1 rounded-lg border border-navy-primary/20 bg-white px-2 py-1.5 text-[11px] font-semibold text-navy-primary transition hover:bg-navy-primary hover:text-white sm:min-h-10 sm:rounded-xl sm:px-2.5 sm:py-2 sm:text-xs"
+        >
+          <WhatsAppIcon size={13} strokeWidth={2} />
+          Enquire
+        </a>
       </div>
     </GlassCard>
   );
